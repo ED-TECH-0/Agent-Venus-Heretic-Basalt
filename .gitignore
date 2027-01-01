@@ -1,0 +1,12 @@
+*.basalt
+*.gguf
+*.safetensors
+*.bin
+*.so
+*.log
+.cache/
+.venv/
+__pycache__/
+.env*
+*.key
+*.pem

@@ -1,0 +1,3 @@
+Model,Questions,Math,Logic,Python,Reading,Correct,Mean seconds,Median seconds,Explanation tok/s,Python tok/s,Counting tok/s,Combined tok/s
+Qwen4,36,8,9,7,9,33,1.67,1.52,94.4,38.2,70.2,58.8
+Venus,36,9,9,8,9,35,1.96,1.77,64.7,51.9,75.2,62.5

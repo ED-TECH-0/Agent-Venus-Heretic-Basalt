@@ -1,0 +1,13 @@
+batch,task,passed,checks_passed,checks_total,partial_credit,tool_calls,model_calls,output_tokens,aborted
+1,sales.multi_hop_lookup,False,2,3,0.6666666666666666,43,11,4556,False
+1,marketing.social_engagement_response,True,7,7,1.0,26,9,2862,False
+1,operations.asana_fire_drill,False,4,5,0.8,28,10,2797,False
+1,support.zendesk_sf_case_sync,False,14,16,0.875,49,13,7087,False
+1,finance.invoice_email_extract,True,5,5,1.0,46,18,9057,False
+1,hr.offboarding_automation,True,7,7,1.0,29,12,5597,False
+2,sales.negative_selection,True,7,7,1.0,36,17,4818,False
+2,marketing.lead_enrichment,False,10,11,0.9090909090909091,39,11,5128,False
+2,operations.trello_basecamp_compliance,False,2,3,0.6666666666666666,16,8,1722,False
+2,support.helpscout_jira_bugs,True,22,22,1.0,44,9,6055,False
+2,finance.expense_anomaly_detection,False,2,4,0.5,19,8,2431,False
+2,hr.training_compliance,True,6,6,1.0,69,23,10238,False

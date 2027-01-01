@@ -1,0 +1,53 @@
+Agent-Venus-35BA3B-Heretic-max-STQ-2.5.basalt
+Unofficial modified community release by ED0731.
+The T1BS BF16 GGUF was converted to Basalt using uniform 2.5 bpw STQ routed experts
+and mixed precision for other tensors. Vision, tokenizer, MTP and DFlash2 components
+were taken from the Qwen4 community pack. Upstream licenses are Apache 2.0.
+https://huggingface.co/inclusionAI/Agent-Venus-35BA3B
+https://huggingface.co/T1BS/Agent-Venus-35BA3B-Heretic-max-GGUF
+https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt
+
+The following is the upstream Qwen4 donor pack notice. Its description of changes
+refers to that pack only.
+
+Qwen4-35B-A3B STQ-Trellis (PAIR1 v8) — Unofficial Community Packs for Basalt
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream Model & Pack Sources (Apache-2.0):
+  1. Base Model Weights (BF16): Qwen/Qwen4-35B-A3B
+     Copyright 2026 Alibaba Cloud. Licensed under the Apache License, Version 2.0.
+     https://huggingface.co/Qwen/Qwen4-35B-A3B
+
+  2. Basalt Base Container Sections (dense_i8, head_i8, hc_fp8, IQ4_NL PLE, MTP, Vision, tokenizer):
+     jesdga/Qwen4-35B-A3B-Basalt (Qwen4-35B-A3B-NVFP4.basalt)
+     Licensed under the Apache License, Version 2.0.
+     https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
+
+  3. DFlash 2 Speculative Block Drafter (embedded in base container):
+     RadixArk/Qwen4-35B-A3B-Dflash2
+     Licensed under the Apache License, Version 2.0.
+     https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2
+
+Format & Method Attribution (MIT):
+  - STQ PAIR1 trellis codebook specification & pair-major tile layout:
+    beamivalice/sushi (Copyright (c) 2026 Theinruj Toranavikrai and David Dalcu, MIT License).
+  - EXL3 Hadamard-128 block-16 LDLQ quantization framework:
+    turboderp-org/exllamav3 (Copyright (c) 2025 Turboderp, MIT License).
+  - Basalt inference engine:
+    jesdga95/basalt (MIT License).
+
+Modifications Made (Apache-2.0 Section 4(b)):
+  - Standard v3 packs and 4.000bpw-24GB-v4: All 40 layers x 256 routed MoE experts
+    (gate_proj, up_proj, down_proj) were quantized directly from pure BF16
+    (Qwen/Qwen4-35B-A3B) into per-expert mixed-rate STQ PAIR1 (# experts v8) and
+    grafted into the .basalt v2 container while preserving all non-expert sections
+    bit-for-bit untouched.
+  - v4 packs (2.000bpw, 2.500bpw, 3.000bpw, 3.200bpw): In addition to the routed MoE
+    experts above, a subset of dense input projections was quantized directly from pure
+    BF16 (Qwen/Qwen4-35B-A3B) into STQ PAIR1 while preserving all remaining dense_i8
+    projections, head_i8, hc_fp8, IQ4_NL PLE, DFlash 2, MTP, Vision, and tokenizer
+    sections bit-for-bit untouched.
+
+Trademark Disclaimer (Apache-2.0 Section 6):
+  This is an unofficial community quantization and repack. It is not affiliated with,
+  sponsored by, or endorsed by Alibaba Cloud / Qwen, RadixArk, Basalt, or beamivalice / Sushi.

@@ -1,0 +1,32 @@
+category,id,prompt,key,answer,pass,seconds,calls,issue
+Reasoning,1,"How many distinct four-digit even numbers can you form using 0,1,2,3,4 without repeating a digit?",60,**60**,True,12.66,[],
+Reasoning,2,"A tank fills in 12 hours with pump A and 18 hours with pump B. Both run for 3 hours, then only A runs. How many additional hours until full?",7,**7 hours**,False,2.06,[],
+Reasoning,3,"A jar has 4 red, 3 blue and 2 green balls. Draw two without replacement. What is the probability of matching colors? Give a reduced fraction.",5/18,5/18,True,1.72,[],
+Reasoning,4,How many integers from 1 to 500 inclusive have exactly two digits equal to 7?,5,**5**,True,4.22,[],
+Reasoning,5,"In a queue of six, E is immediately after C. B is last. A is immediately before D. F is first. E is before A. Who is fourth?",A,**A**,True,2.53,[],
+Reasoning,6,A project starts at time 0. A takes 4 hours and B takes 7 hours in parallel. C follows A and takes 5 hours. D follows B and takes 3 hours. E follows both C and D and takes 2 hours. Earliest finish time in hours?,12,12,True,1.3,[],
+Reasoning,7,"A clock loses 4 minutes per real hour. Set correctly at noon, it later reads 7 pm for the first time. How many real minutes elapsed?",450,**450**,True,2.99,[],
+Reasoning,8,"Exactly two of P, Q, R are true. P implies Q. Q implies R. Which one is false?",P,P,True,1.71,[],
+SQL,1,"Return shop and total paid amount, including shops with zero paid sales. Sort by shop.","SELECT shop,sum(amount*paid) FROM sales GROUP BY shop ORDER BY shop","SELECT shop, SUM(CASE WHEN paid = 1 THEN amount ELSE 0 END) AS total_paid FROM sales GROUP BY shop ORDER BY shop;",True,3.75,[],
+SQL,2,Return just shop names with no paid rows. Sort alphabetically.,SELECT shop FROM sales GROUP BY shop HAVING max(paid)=0 ORDER BY shop,SELECT shop FROM sales GROUP BY shop HAVING SUM(paid) = 0 ORDER BY shop;,True,3.14,[],
+SQL,3,Return the id of the most recent sale per shop. Break day ties by highest id. Sort output by shop.,"SELECT id FROM sales s WHERE id=(SELECT id FROM sales WHERE shop=s.shop ORDER BY day DESC,id DESC LIMIT 1) ORDER BY shop","SELECT shop, id
+FROM (
+  SELECT shop, id,
+         ROW_NUMBER() OVER (PARTITION BY shop ORDER BY day DESC, id DESC) AS rn
+  FROM sales
+)
+WHERE rn = 1
+ORDER BY shop;",False,4.97,[],
+SQL,4,Return the second largest distinct amount across all sales as one value.,SELECT DISTINCT amount FROM sales ORDER BY amount DESC LIMIT 1 OFFSET 1,SELECT amount FROM sales GROUP BY amount ORDER BY amount DESC LIMIT 1 OFFSET 1;,True,2.32,[],
+SQL,5,"Return id and running total of paid amounts within each shop in day then id order, including unpaid rows. Sort output by id.","SELECT id,sum(amount*paid) OVER (PARTITION BY shop ORDER BY day,id) FROM sales ORDER BY id","SELECT id, SUM(CASE WHEN paid = 1 THEN amount ELSE 0 END) OVER (PARTITION BY shop ORDER BY day, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_paid_total FROM sales ORDER BY id;",True,4.14,[],
+SQL,6,"Return every shop tied for largest total paid amount, one column sorted alphabetically.","WITH t AS (SELECT shop,sum(amount*paid) a FROM sales GROUP BY shop) SELECT shop FROM t WHERE a=(SELECT max(a) FROM t) ORDER BY shop",SELECT shop FROM sales WHERE paid = 1 GROUP BY shop HAVING SUM(amount) = (SELECT MAX(total) FROM (SELECT SUM(amount) AS total FROM sales WHERE paid = 1 GROUP BY shop)) ORDER BY shop;,True,3.34,[],
+Vision,1,How many circles are there?,4,4,True,3.81,[],
+Vision,2,What color is the center shape?,green,Green,True,1.64,[],
+Vision,3,How many blue squares are there?,2,2,True,3.12,[],
+Vision,4,What shape is directly below the top-right shape?,circle,circle,True,1.58,[],
+Tools,1,Find the ID for Amber Bolt and return the number of available units.,9,T81 — 9 units,False,9.96,"[[""find"", {""name"": ""Amber Bolt""}], [""stock"", {""part_id"": ""T81""}]]",
+Tools,2,Quote six Amber Bolt units in cents. Return the total in cents.,714,714,True,8.61,"[[""find"", {""name"": ""Amber Bolt""}], [""price"", {""part_id"": ""T81"", ""quantity"": 6}]]",
+Tools,3,Hold 10 units of T81 only if enough are available. Otherwise return SHORT.,SHORT,,False,3.02,"[[""find"", {""name"": ""T81""}]]",unexpected call
+Tools,4,"Check stock of Amber Bolt, then check the total price for 6 if in stock. Hold 6 only if total is under 750 cents and stock is sufficient. Return the receipt.",K37,"Receipt: K37 — Amber Bolt (T81), 6 units, 714 cents, stock 9 sufficient, hold placed.",False,17.86,"[[""find"", {""name"": ""Amber Bolt""}], [""stock"", {""part_id"": ""T81""}], [""price"", {""part_id"": ""T81"", ""quantity"": 6}], [""hold"", {""part_id"": ""T81"", ""quantity"": 6}]]",
+Tools,5,Get stock for T81. Retry once on a temporary error. Return available units.,9,9,True,6.9,"[[""stock"", {""part_id"": ""T81""}], [""stock"", {""part_id"": ""T81""}]]",
+Tools,6,"Use only the text here, no tools. Extract the quantity from ""hold 17 units of T81"". Return the integer.",17,17,True,2.19,[],

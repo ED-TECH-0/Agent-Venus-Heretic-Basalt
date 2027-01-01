@@ -1,0 +1,5 @@
+Input tokens,Reused,Prompt seconds,Prompt tok/s,Output tokens,Generation seconds,Generation tok/s,Code recalled,End-to-end seconds
+313,0,1.075,291.0,256,3.183,80.4,True,4.27
+40057,0,15.958,2510.2,256,3.201,80.0,True,19.18
+100056,0,37.96,2635.8,256,3.368,76.0,True,41.36
+400057,0,244.927,1633.4,256,6.913,37.0,True,252.0
